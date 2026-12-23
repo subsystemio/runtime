@@ -108,6 +108,10 @@ can derive the topic and see that _some_ devices exist — they still cannot rea
 anything, because a subsystem drops every peer that is not its MCP before disclosing a thing. Turn
 it on with `mcp --private-room` if that metadata matters.
 
+A subsystem reads as little as it can from a peer that has not proved it is the MCP: only its proofs, the
+room secret's first, and no more than 4 KB at once. Commands wait, unread, until both have checked out.
+Whatever goes wrong while reading from a peer costs that peer its connection, and the app carries on.
+
 ## Configuration
 
 Everything a device needs sits in `media/config.txt` next to its assets, so it can be edited on an

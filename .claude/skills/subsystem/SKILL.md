@@ -179,7 +179,8 @@ guards against caller bugs — do it.
 
 A prop therefore cannot judge a peer on its key alone any more: the connection opens, and **both**
 gates (room secret, attestation) must pass before any state, manifest or command crosses. Unattested
-peers are dropped after 10s.
+peers are dropped after 10s. The channels those go over open only then (`createGatedChannels`), and what
+an unproven peer may send at once is limited (`lib/peer-mux.js`).
 
 The room secret is optional and off by default (`mcp --private-room`). Without it, someone who
 learns the MCP's public key can derive the topic and see that devices exist — they still cannot read
